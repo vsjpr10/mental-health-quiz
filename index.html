@@ -7,12 +7,12 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            background-color: #e0f2f1; /* Soft green-blue tone */
-            color: #004d40; /* Dark green for text */
+            background-color: #e0f2f1;
+            color: #004d40;
             margin: 0;
             padding: 20px;
             display: flex;
-            flex-direction: column;
+            justify-content: center;
             align-items: center;
             min-height: 100vh;
         }
@@ -22,48 +22,19 @@
             background-color: #ffffff;
             padding: 20px;
             border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
         }
         h1 {
             text-align: center;
-            color: #00796b; /* Medium green */
+            color: #00796b;
         }
         .homepage {
             text-align: center;
         }
-        .qr-section {
-            margin: 20px 0;
-        }
-        .qr-section img {
-            max-width: 200px;
-            height: auto;
-        }
-        .start-btn {
-            background-color: #4db6ac; /* Soft green */
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-        .start-btn:hover {
-            background-color: #26a69a;
-        }
-        .quiz {
+        .quiz, .result {
             display: none;
         }
-        .question {
-            margin-bottom: 20px;
-        }
-        .options {
-            margin-bottom: 20px;
-        }
-        .options label {
-            display: block;
-            margin-bottom: 10px;
-        }
-        .next-btn {
+        .start-btn, .next-btn {
             background-color: #4db6ac;
             color: white;
             border: none;
@@ -72,127 +43,102 @@
             cursor: pointer;
             font-size: 16px;
         }
-        .next-btn:hover {
+        .start-btn:hover, .next-btn:hover {
             background-color: #26a69a;
         }
-        .result {
-            display: none;
-            text-align: center;
+        .question {
+            margin-bottom: 20px;
         }
-        .result h2 {
-            color: #00796b;
-        }
-        @media (max-width: 768px) {
-            .container {
-                padding: 15px;
-            }
-            .qr-section img {
-                max-width: 150px;
-            }
+        .options label {
+            display: block;
+            margin-bottom: 10px;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Mental Health Awareness Quiz</h1>
-        
-        <div class="homepage">
-            <p>Take this simple quiz to learn more about mental health awareness.</p>
-            <div class="qr-section">
-                <p>Scan to take the Mental Health Quiz</p>
-                <div id="qrcode"></div>
-            </div>
-            <button class="start-btn" onclick="startQuiz()">Start Quiz</button>
-        </div>
-        
-        <div class="quiz">
-            <div id="question-container">
-                <div class="question" id="question-0">
-                    <p>Mental health is important at every stage of life.</p>
-                    <div class="options">
-                        <label><input type="radio" name="q0" value="True"> True</label>
-                        <label><input type="radio" name="q0" value="False"> False</label>
-                    </div>
-                </div>
-                <div class="question" id="question-1" style="display: none;">
-                    <p>Talking about feelings can help mental well-being.</p>
-                    <div class="options">
-                        <label><input type="radio" name="q1" value="Yes"> Yes</label>
-                        <label><input type="radio" name="q1" value="No"> No</label>
-                    </div>
-                </div>
-                <div class="question" id="question-2" style="display: none;">
-                    <p>Stress is always harmful and should be ignored.</p>
-                    <div class="options">
-                        <label><input type="radio" name="q2" value="True"> True</label>
-                        <label><input type="radio" name="q2" value="False"> False</label>
-                    </div>
-                </div>
-                <div class="question" id="question-3" style="display: none;">
-                    <p>Getting enough sleep supports good mental health.</p>
-                    <div class="options">
-                        <label><input type="radio" name="q3" value="Agree"> Agree</label>
-                        <label><input type="radio" name="q3" value="Disagree"> Disagree</label>
-                    </div>
-                </div>
-            </div>
-            <button class="next-btn" onclick="nextQuestion()">Next</button>
-        </div>
-        
-        <div class="result">
-            <h2>Your Score: <span id="score"></span>/4</h2>
-            <p>Great job! Remember, taking care of your mental health is a positive step. If you need support, reach out to a professional.</p>
-        </div>
+
+<div class="container">
+    <h1>Mental Health Awareness Quiz</h1>
+
+    <div class="homepage">
+        <p>Take this simple quiz to learn more about mental health awareness.</p>
+        <div id="qrcode"></div>
+        <br>
+        <button type="button" class="start-btn" onclick="startQuiz()">Start Quiz</button>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <script>
-        let currentQuestion = 0;
-        const totalQuestions = 4;
-        const correctAnswers = ['True', 'Yes', 'False', 'Agree'];
-        let score = 0;
+    <div class="quiz">
+        <div class="question" id="question-0">
+            <p>Mental health is important at every stage of life.</p>
+            <label><input type="radio" name="q0" value="True"> True</label>
+            <label><input type="radio" name="q0" value="False"> False</label>
+        </div>
 
-        // Generate QR code on page load
-        window.onload = function() {
-            const url = window.location.href; // Use current URL
-            new QRCode(document.getElementById("qrcode"), {
-                text: url,
-                width: 200,
-                height: 200,
-                colorDark: "#004d40",
-                colorLight: "#ffffff",
-                correctLevel: QRCode.CorrectLevel.H
-            });
-        };
+        <div class="question" id="question-1" style="display:none;">
+            <p>Talking about feelings can help mental well-being.</p>
+            <label><input type="radio" name="q1" value="Yes"> Yes</label>
+            <label><input type="radio" name="q1" value="No"> No</label>
+        </div>
 
-        function startQuiz() {
-            document.querySelector('.homepage').style.display = 'none';
-            document.querySelector('.quiz').style.display = 'block';
+        <div class="question" id="question-2" style="display:none;">
+            <p>Stress is always harmful and should be ignored.</p>
+            <label><input type="radio" name="q2" value="True"> True</label>
+            <label><input type="radio" name="q2" value="False"> False</label>
+        </div>
+
+        <div class="question" id="question-3" style="display:none;">
+            <p>Getting enough sleep supports good mental health.</p>
+            <label><input type="radio" name="q3" value="Agree"> Agree</label>
+            <label><input type="radio" name="q3" value="Disagree"> Disagree</label>
+        </div>
+
+        <button type="button" class="next-btn" onclick="nextQuestion()">Next</button>
+    </div>
+
+    <div class="result">
+        <h2>Your Score: <span id="score"></span>/4</h2>
+        <p>Great job! Taking care of your mental health matters 💚</p>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+    let currentQuestion = 0;
+    let score = 0;
+    const correctAnswers = ["True", "Yes", "False", "Agree"];
+
+    new QRCode(document.getElementById("qrcode"), {
+        text: window.location.href,
+        width: 180,
+        height: 180
+    });
+
+    function startQuiz() {
+        document.querySelector(".homepage").style.display = "none";
+        document.querySelector(".quiz").style.display = "block";
+    }
+
+    function nextQuestion() {
+        const selected = document.querySelector(`input[name="q${currentQuestion}"]:checked`);
+        if (!selected) {
+            alert("Please select an option");
+            return;
         }
-
-        function nextQuestion() {
-            const selectedOption = document.querySelector(input[name="q${currentQuestion}"]:checked);
-            if (!selectedOption) {
-                alert('Please select an option.');
-                return;
-            }
-            if (selectedOption.value === correctAnswers[currentQuestion]) {
-                score++;
-            }
-            currentQuestion++;
-            if (currentQuestion < totalQuestions) {
-                document.getElementById(question-${currentQuestion - 1}).style.display = 'none';
-                document.getElementById(question-${currentQuestion}).style.display = 'block';
-            } else {
-                showResult();
-            }
+        if (selected.value === correctAnswers[currentQuestion]) {
+            score++;
         }
+        document.getElementById(`question-${currentQuestion}`).style.display = "none";
+        currentQuestion++;
 
-        function showResult() {
-            document.querySelector('.quiz').style.display = 'none';
-            document.querySelector('.result').style.display = 'block';
-            document.getElementById('score').textContent = score;
+        if (currentQuestion < 4) {
+            document.getElementById(`question-${currentQuestion}`).style.display = "block";
+        } else {
+            document.querySelector(".quiz").style.display = "none";
+            document.querySelector(".result").style.display = "block";
+            document.getElementById("score").innerText = score;
         }
-    </script>
+    }
+</script>
+
 </body>
 </html>
